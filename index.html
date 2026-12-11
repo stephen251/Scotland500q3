@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Scotland 500 | Scotsman Insider</title>
+<meta name="description" content="Scotland's 500 most profitable companies, ranked by pre-tax profit. A Scotsman Insider franchise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12213B;
+    --ink-2:#1F3358;
+    --paper:#F2F0EA;
+    --paper-2:#E8E4DA;
+    --rule:#C9C2AF;
+    --gold:#B08A32;
+    --gold-2:#8C6C22;
+    --up:#2F6B4F;
+    --down:#9A3324;
+    --flat:#8A8272;
+    --white:#FCFBF8;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold); color:var(--white);}
+
+  /* ---------- Masthead ---------- */
+  header.masthead{
+    background:var(--ink);
+    color:var(--paper);
+    padding:0;
+    border-bottom:6px double var(--gold);
+    position:relative;
+  }
+  .masthead-inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:34px 24px 26px;
+    text-align:center;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold);
+    margin:0 0 14px;
+  }
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(40px, 7vw, 78px);
+    line-height:0.95;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1.title em{
+    font-style:italic;
+    font-weight:500;
+    color:var(--gold);
+  }
+  .dek{
+    font-family:'Source Sans 3', sans-serif;
+    font-size:16px;
+    color:#C9C4B4;
+    max-width:560px;
+    margin:16px auto 0;
+    line-height:1.55;
+  }
+  .masthead-meta{
+    display:flex;
+    justify-content:center;
+    gap:28px;
+    margin-top:22px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#9C9788;
+    flex-wrap:wrap;
+  }
+  .masthead-meta span b{ color:var(--gold); font-weight:600;}
+
+  /* ---------- Ledger stats strip ---------- */
+  .stats-strip{
+    background:var(--ink-2);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .stats-inner{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    text-align:center;
+  }
+  .stat{
+    padding:18px 10px;
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    color:var(--paper);
+  }
+  .stat .lbl{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#8E8A7A;
+    margin-top:4px;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls-wrap{
+    background:var(--white);
+    border-bottom:1px solid var(--rule);
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 2px 10px rgba(18,33,59,0.06);
+  }
+  .controls{
+    max-width:1180px;
+    margin:0 auto;
+    padding:16px 24px;
+    display:flex;
+    gap:14px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .search-box{
+    flex:1 1 260px;
+    position:relative;
+  }
+  .search-box input{
+    width:100%;
+    padding:11px 14px 11px 38px;
+    border:1px solid var(--rule);
+    background:var(--paper);
+    font-family:'Source Sans 3', sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    border-radius:2px;
+    outline:none;
+    transition:border-color .15s, background .15s;
+  }
+  .search-box input:focus{
+    border-color:var(--gold);
+    background:var(--white);
+  }
+  .search-box svg{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    width:15px;
+    height:15px;
+    stroke:var(--flat);
+  }
+  select, .clear-btn{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:10px 12px;
+    border:1px solid var(--rule);
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:2px;
+    cursor:pointer;
+    outline:none;
+  }
+  select:focus{border-color:var(--gold);}
+  .clear-btn{
+    background:transparent;
+    color:var(--gold-2);
+    border-color:var(--gold-2);
+    white-space:nowrap;
+  }
+  .clear-btn:hover{ background:var(--gold-2); color:var(--white); }
+  .result-count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--flat);
+    white-space:nowrap;
+    margin-left:auto;
+  }
+
+  /* ---------- Table ---------- */
+  main{max-width:1180px; margin:0 auto; padding:8px 24px 80px;}
+  .table-wrap{
+    overflow-x:auto;
+    margin-top:22px;
+    border:1px solid var(--rule);
+    background:var(--white);
+  }
+  table{
+    width:100%;
+    border-collapse:collapse;
+    min-width:820px;
+  }
+  thead th{
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    text-align:left;
+    padding:13px 14px;
+    cursor:pointer;
+    user-select:none;
+    white-space:nowrap;
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  thead th:hover{ background:var(--ink-2); }
+  thead th .arrow{ opacity:0.4; margin-left:5px; font-size:10px; }
+  thead th.active .arrow{ opacity:1; color:var(--gold); }
+  thead th.num{ text-align:right; }
+  tbody tr{
+    border-bottom:1px solid var(--paper-2);
+    transition:background .1s;
+  }
+  tbody tr:hover{ background:var(--paper); }
+  tbody tr:nth-child(even){ background:rgba(201,194,175,0.12); }
+  tbody tr:nth-child(even):hover{ background:var(--paper); }
+  tbody td{
+    padding:11px 14px;
+    font-size:14px;
+    vertical-align:middle;
+    white-space:nowrap;
+  }
+  td.rank{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:16px;
+    color:var(--ink);
+    width:1%;
+  }
+  td.company{
+    font-weight:600;
+    white-space:normal;
+    min-width:220px;
+  }
+  td.location{ color:#5B5546; }
+  td.num{
+    text-align:right;
+    font-family:'IBM Plex Mono', monospace;
+    font-variant-numeric:tabular-nums;
+  }
+  .no-results{
+    text-align:center;
+    padding:60px 20px;
+    color:var(--flat);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+
+  footer{
+    text-align:center;
+    padding:30px 20px 50px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--flat);
+    letter-spacing:.04em;
+  }
+  footer .gold{ color:var(--gold-2); }
+
+  @media (max-width:640px){
+    .stats-inner{grid-template-columns:repeat(2,1fr);}
+    .stat{border-bottom:1px solid rgba(255,255,255,.08);}
+    .result-count{ margin-left:0; width:100%; text-align:left; order:99; }
+
+  }
+</style>
+</head>
+<body>
+
+<div class="controls-wrap">
+  <div class="controls">
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="Search company or location&hellip;" autocomplete="off">
+    </div>
+    <select id="locationFilter"><option value="">All locations</option></select>
+    <button class="clear-btn" id="clearBtn">Clear filters</button>
+    <span class="result-count" id="resultCount"></span>
+  </div>
+</div>
+
+<main>
+  <div class="table-wrap">
+    <table id="rankTable">
+      <thead>
+        <tr>
+          <th data-key="rank" class="active">Rank <span class="arrow">&#9650;</span></th>
+          <th data-key="company">Company <span class="arrow"></span></th>
+          <th data-key="location">Location <span class="arrow"></span></th>
+          <th data-key="turnover" class="num">Turnover &pound;m <span class="arrow"></span></th>
+          <th data-key="profit" class="num">Pre-tax Profit &pound;m <span class="arrow"></span></th>
+          <th data-key="yearEnd" class="num">Year End <span class="arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="no-results" id="noResults" style="display:none;">No companies match your filters.</div>
+  </div>
+</main>
+
+<footer>
+  <span class="gold">&mdash; Scotsman Insider &mdash;</span><br>
+  The Scotland 500 is a recurring Scotsman Insider franchise ranking Scotland's most profitable companies by pre-tax profit.
+</footer>
+
+<script>
+const DATA = [{"rank":1,"company":"SCOTTISH POWER UK PLC","location":"Glasgow","turnover":6516.0,"profit":1901.0,"yearEnd":"2025-12-31"},{"rank":2,"company":"SSE PLC","location":"Perth","turnover":10186.5,"profit":1837.3,"yearEnd":"2026-03-31"},{"rank":3,"company":"NEO NEXT + ENERGY LIMITED","location":"Westhill","turnover":1784.1,"profit":650.3,"yearEnd":"2025-12-31"},{"rank":4,"company":"WEIR GROUP PLC(THE)","location":"Glasgow","turnover":2564.5,"profit":365.6,"yearEnd":"2025-12-31"},{"rank":5,"company":"ABERDEEN GROUP PLC","location":"Edinburgh","turnover":1341.0,"profit":442.0,"yearEnd":"2025-12-31"},{"rank":6,"company":"FIRSTGROUP PLC","location":"Aberdeen","turnover":4751.9,"profit":156.7,"yearEnd":"2026-03-31"},{"rank":7,"company":"MILLER HOMES LIMITED","location":"Edinburgh","turnover":1378.1,"profit":210.9,"yearEnd":"2025-12-31"},{"rank":8,"company":"CHIVAS BROTHERS INTERNATIONAL LIMITED","location":"Dumbarton","turnover":1224.1,"profit":282.3,"yearEnd":"2025-06-30"},{"rank":9,"company":"HEINEKEN UK LIMITED","location":"Edinburgh","turnover":1207.0,"profit":283.0,"yearEnd":"2025-12-31"},{"rank":10,"company":"ARNOLD CLARK AUTOMOBILES LIMITED","location":"Glasgow","turnover":5560.3,"profit":112.5,"yearEnd":"2025-12-31"},{"rank":11,"company":"GE CALEDONIAN LIMITED","location":"Prestwick","turnover":774.3,"profit":566.9,"yearEnd":"2025-12-31"},{"rank":12,"company":"THE EDRINGTON GROUP LIMITED","location":"Glasgow","turnover":922.3,"profit":199.6,"yearEnd":"2026-03-31"},{"rank":13,"company":"STAGECOACH GROUP LIMITED","location":"Perth","turnover":1763.7,"profit":93.5,"yearEnd":"2025-05-03"},{"rank":14,"company":"GXO LOGISTICS UK LIMITED","location":"Edinburgh","turnover":2556.6,"profit":61.4,"yearEnd":"2025-12-31"},{"rank":15,"company":"WHEATLEY HOUSING GROUP LIMITED","location":"Glasgow","turnover":535.6,"profit":86.4,"yearEnd":"2026-03-31"},{"rank":16,"company":"BEATRICE OFFSHORE WINDFARM LIMITED","location":"Perth","turnover":397.8,"profit":143.2,"yearEnd":"2026-03-31"},{"rank":17,"company":"SCOTTISH WIDOWS GROUP LIMITED","location":"Edinburgh","turnover":342.4,"profit":220.3,"yearEnd":"2025-12-31"},{"rank":18,"company":"EDINBURGH AIRPORT LIMITED","location":"Edinburgh","turnover":359.0,"profit":178.5,"yearEnd":"2025-12-31"},{"rank":19,"company":"MOWI SCOTLAND LIMITED","location":"Dunfermline","turnover":632.5,"profit":43.1,"yearEnd":"2025-12-31"},{"rank":20,"company":"SCOTLAND GAS NETWORKS PLC","location":"Newbridge","turnover":469.0,"profit":78.0,"yearEnd":"2026-03-31"},{"rank":21,"company":"JAMES JONES & SONS LIMITED","location":"Larbert","turnover":585.2,"profit":39.6,"yearEnd":"2025-12-31"},{"rank":22,"company":"FORTH PORTS LIMITED","location":"Edinburgh","turnover":356.0,"profit":91.0,"yearEnd":"2025-12-31"},{"rank":23,"company":"PERENCO ENERGIES INTERNATIONAL LIMITED","location":"Edinburgh","turnover":295.3,"profit":153.4,"yearEnd":"2025-12-31"},{"rank":24,"company":"WALTER SCOTT & PARTNERS LIMITED","location":"Edinburgh","turnover":261.6,"profit":156.9,"yearEnd":"2025-12-31"},{"rank":25,"company":"CASTLE VIEW CORPORATE HOLDINGS LIMITED","location":"Stirling","turnover":393.8,"profit":28.8,"yearEnd":"2025-03-31"},{"rank":26,"company":"HARPERCOLLINS PUBLISHERS LIMITED","location":"Glasgow","turnover":289.7,"profit":36.8,"yearEnd":"2025-06-30"},{"rank":27,"company":"PARK'S OF HAMILTON (TOWNHEAD GARAGE) LIMITED","location":"Hamilton","turnover":862.4,"profit":17.3,"yearEnd":"2025-03-31"},{"rank":28,"company":"BAILLIE GIFFORD OVERSEAS LIMITED","location":"Edinburgh","turnover":453.8,"profit":21.9,"yearEnd":"2026-03-31"},{"rank":29,"company":"J.R. DALZIEL LIMITED","location":"Bellshill","turnover":293.9,"profit":36.6,"yearEnd":"2025-09-26"},{"rank":30,"company":"SCOTTISH WATER BUSINESS STREAM LIMITED","location":"Edinburgh","turnover":707.5,"profit":16.8,"yearEnd":"2025-03-31"},{"rank":31,"company":"CITY FACILITIES MANAGEMENT HOLDINGS LIMITED","location":"Glasgow","turnover":1267.7,"profit":14.2,"yearEnd":"2025-12-31"},{"rank":32,"company":"ROSS-SHIRE ENGINEERING LIMITED","location":"Muir Of Ord","turnover":307.0,"profit":27.8,"yearEnd":"2025-03-31"},{"rank":33,"company":"ADVANCE CONSTRUCTION GROUP LIMITED","location":"Bellshill","turnover":312.5,"profit":27.2,"yearEnd":"2025-03-31"},{"rank":34,"company":"RWG (REPAIR & OVERHAULS) LIMITED","location":"Aberdeen","turnover":244.4,"profit":39.6,"yearEnd":"2025-12-31"},{"rank":35,"company":"ROBERT BOSCH LIMITED","location":"Glenrothes","turnover":454.6,"profit":17.9,"yearEnd":"2025-12-31"},{"rank":36,"company":"AGGREKO UK LIMITED","location":"Dumbarton","turnover":194.4,"profit":178.0,"yearEnd":"2024-12-31"},{"rank":37,"company":"JOHN CLARK (HOLDINGS) LIMITED","location":"Aberdeen","turnover":1065.3,"profit":12.9,"yearEnd":"2025-12-31"},{"rank":38,"company":"WOOD MACKENZIE LIMITED","location":"Edinburgh","turnover":298.8,"profit":21.7,"yearEnd":"2025-12-31"},{"rank":39,"company":"LAST MILE INFRASTRUCTURE LIMITED","location":"Glasgow","turnover":191.9,"profit":66.5,"yearEnd":"2025-03-31"},{"rank":40,"company":"FARMFOODS LIMITED","location":"Glasgow","turnover":1237.0,"profit":12.0,"yearEnd":"2026-01-31"},{"rank":41,"company":"ENOVATE SYSTEMS LIMITED","location":"Aberdeen","turnover":226.0,"profit":32.7,"yearEnd":"2025-12-31"},{"rank":42,"company":"R.J. MCLEOD (CONTRACTORS) LIMITED","location":"Glasgow","turnover":303.3,"profit":56.4,"yearEnd":"2025-04-29"},{"rank":43,"company":"GRAY & ADAMS HOLDINGS LIMITED","location":"Fraserburgh","turnover":245.6,"profit":25.7,"yearEnd":"2025-05-02"},{"rank":44,"company":"ALLIED VEHICLES LIMITED","location":"Glasgow","turnover":320.4,"profit":15.9,"yearEnd":"2025-04-30"},{"rank":45,"company":"EASTERN HOLDINGS LIMITED","location":"Broxburn","turnover":892.5,"profit":11.3,"yearEnd":"2025-12-31"},{"rank":46,"company":"BALMORAL GROUP HOLDINGS LIMITED","location":"Aberdeen","turnover":202.4,"profit":32.1,"yearEnd":"2025-03-31"},{"rank":47,"company":"GLASGOW AIRPORT LIMITED","location":"Paisley","turnover":153.2,"profit":64.9,"yearEnd":"2025-12-31"},{"rank":48,"company":"VESTAS-CELTIC WIND TECHNOLOGY LTD.","location":"Edinburgh","turnover":339.7,"profit":12.7,"yearEnd":"2024-12-31"},{"rank":49,"company":"D.C. THOMSON & COMPANY LIMITED","location":"Dundee","turnover":184.0,"profit":31.0,"yearEnd":"2025-03-31"},{"rank":50,"company":"WHYTE AND MACKAY GROUP LIMITED","location":"Glasgow","turnover":229.3,"profit":20.4,"yearEnd":"2025-12-31"},{"rank":51,"company":"BRODIES LLP","location":"Edinburgh","turnover":126.7,"profit":51.4,"yearEnd":"2025-04-30"},{"rank":52,"company":"VASCUTEK LIMITED","location":"Renfrew","turnover":159.1,"profit":27.7,"yearEnd":"2025-03-31"},{"rank":53,"company":"OPTOS PUBLIC LIMITED COMPANY","location":"Dunfermline","turnover":133.2,"profit":32.5,"yearEnd":"2026-03-31"},{"rank":54,"company":"THE MALCOLM GROUP LIMITED","location":"Paisley","turnover":216.5,"profit":16.1,"yearEnd":"2026-01-31"},{"rank":55,"company":"SCOTSMAN HOLDINGS PLC","location":"Glasgow","turnover":184.2,"profit":19.5,"yearEnd":"2026-03-31"},{"rank":56,"company":"OILFAST HOLDINGS LIMITED","location":"Motherwell","turnover":253.4,"profit":12.2,"yearEnd":"2026-06-30"},{"rank":57,"company":"KEYLINE CIVILS SPECIALIST LIMITED","location":"Glasgow","turnover":482.3,"profit":8.9,"yearEnd":"2025-12-31"},{"rank":58,"company":"CCG (SCOTLAND) LIMITED","location":"Glasgow","turnover":188.6,"profit":16.9,"yearEnd":"2026-03-31"},{"rank":59,"company":"OGILVIE GROUP LIMITED","location":"Stirling","turnover":479.8,"profit":8.6,"yearEnd":"2025-06-30"},{"rank":60,"company":"SPRINGFIELD PROPERTIES PLC","location":"Elgin","turnover":243.7,"profit":11.9,"yearEnd":"2026-05-31"},{"rank":61,"company":"DCM (OPTICAL HOLDINGS) LIMITED","location":"Glasgow","turnover":126.0,"profit":25.4,"yearEnd":"2025-12-31"},{"rank":62,"company":"CRANEWARE PLC","location":"Edinburgh","turnover":155.5,"profit":19.5,"yearEnd":"2025-06-30"},{"rank":63,"company":"LOGANAIR LIMITED","location":"Paisley","turnover":253.1,"profit":11.0,"yearEnd":"2025-03-31"},{"rank":64,"company":"QTS GROUP LTD.","location":"Strathaven","turnover":162.5,"profit":16.3,"yearEnd":"2025-09-30"},{"rank":65,"company":"VETS NOW EMERGENCY LIMITED","location":"Dunfermline","turnover":120.0,"profit":25.3,"yearEnd":"2025-09-30"},{"rank":66,"company":"MCLAUGHLIN & HARVEY CONSTRUCTION LIMITED","location":"Bellshill","turnover":178.3,"profit":15.2,"yearEnd":"2025-06-30"},{"rank":67,"company":"EMTELLE UK LIMITED","location":"Hawick","turnover":117.5,"profit":23.9,"yearEnd":"2025-12-31"},{"rank":68,"company":"TARGET HEALTHCARE GROUP HOLDINGS LIMITED","location":"Glasgow","turnover":281.5,"profit":9.2,"yearEnd":"2025-12-31"},{"rank":69,"company":"HILTON WORLDWIDE LIMITED","location":"Glasgow","turnover":242.9,"profit":10.4,"yearEnd":"2025-12-31"},{"rank":70,"company":"BEAR SCOTLAND LIMITED","location":"Perth","turnover":245.1,"profit":9.9,"yearEnd":"2025-12-31"},{"rank":71,"company":"HIGHLAND SPRING LIMITED","location":"Auchterarder","turnover":163.4,"profit":12.9,"yearEnd":"2025-12-31"},{"rank":72,"company":"ASHTEAD TECHNOLOGY LIMITED","location":"Westhill","turnover":94.7,"profit":43.0,"yearEnd":"2025-12-31"},{"rank":73,"company":"DOF SUBSEA UK LIMITED","location":"Aberdeen","turnover":116.9,"profit":18.6,"yearEnd":"2025-12-31"},{"rank":74,"company":"MACFARLANE GROUP PLC","location":"Glasgow","turnover":300.8,"profit":8.1,"yearEnd":"2025-12-31"},{"rank":75,"company":"FUGRO GB (NORTH) MARINE LIMITED","location":"Aberdeen","turnover":209.0,"profit":10.3,"yearEnd":"2024-12-31"},{"rank":76,"company":"BURNESS PAULL LLP","location":"Edinburgh","turnover":93.5,"profit":35.9,"yearEnd":"2025-03-31"},{"rank":77,"company":"MCQUEENS DAIRIES LTD","location":"Glasgow","turnover":130.0,"profit":12.3,"yearEnd":"2025-07-31"},{"rank":78,"company":"FORSYTHS LIMITED","location":"Aberlour","turnover":99.2,"profit":23.7,"yearEnd":"2025-10-31"},{"rank":79,"company":"HIGHLAND FUELS LIMITED","location":"Aberdeen","turnover":370.0,"profit":7.0,"yearEnd":"2025-12-31"},{"rank":80,"company":"JAMES WALKER (LEITH) LIMITED","location":"Livingston","turnover":116.3,"profit":14.6,"yearEnd":"2025-03-31"},{"rank":81,"company":"ROVOP HOLDINGS LIMITED","location":"Westhill","turnover":101.0,"profit":17.8,"yearEnd":"2025-12-31"},{"rank":82,"company":"GLENEAGLES HOTELS LIMITED","location":"Auchterarder","turnover":110.5,"profit":15.8,"yearEnd":"2026-03-31"},{"rank":83,"company":"J.W. FILSHILL LIMITED","location":"Renfrew","turnover":212.6,"profit":8.4,"yearEnd":"2026-01-31"},{"rank":84,"company":"WALKER'S SHORTBREAD LTD","location":"Aberlour","turnover":196.8,"profit":8.8,"yearEnd":"2025-12-31"},{"rank":85,"company":"GLENRATH FARMS LTD.","location":"West Linton","turnover":92.3,"profit":23.9,"yearEnd":"2025-05-31"},{"rank":86,"company":"SHEPHERD AND WEDDERBURN LLP","location":"Edinburgh","turnover":83.1,"profit":36.7,"yearEnd":"2026-04-30"},{"rank":87,"company":"JOHNSTON FUELS LIMITED","location":"Bathgate","turnover":240.8,"profit":7.9,"yearEnd":"2025-12-31"},{"rank":88,"company":"FARNE SALMON & TROUT LIMITED","location":"Duns","turnover":117.9,"profit":11.9,"yearEnd":"2025-06-30"},{"rank":89,"company":"BIOMAR LIMITED","location":"Grangemouth","turnover":167.5,"profit":9.0,"yearEnd":"2025-12-31"},{"rank":90,"company":"COOKE AQUACULTURE UK HOLDINGS LIMITED","location":"Glasgow","turnover":232.1,"profit":7.7,"yearEnd":"2025-12-31"},{"rank":91,"company":"JOHNSTON CARMICHAEL LLP","location":"Aberdeen","turnover":75.7,"profit":38.5,"yearEnd":"2025-05-31"},{"rank":92,"company":"WRIGHT HEALTH GROUP LIMITED","location":"Dundee","turnover":140.6,"profit":9.4,"yearEnd":"2025-12-31"},{"rank":93,"company":"TILLICOULTRY QUARRIES 1931 LIMITED","location":"Alloa","turnover":112.1,"profit":11.0,"yearEnd":"2025-03-31"},{"rank":94,"company":"MORRIS & SPOTTISWOOD LIMITED","location":"Glasgow","turnover":231.0,"profit":6.9,"yearEnd":"2025-12-31"},{"rank":95,"company":"IAN MACLEOD DISTILLERS LIMITED","location":"Broxburn","turnover":118.0,"profit":8.5,"yearEnd":"2025-09-30"},{"rank":96,"company":"THE INSIGHTS GROUP LIMITED","location":"Dundee","turnover":88.9,"profit":12.6,"yearEnd":"2025-03-31"},{"rank":97,"company":"DF CONCERTS LIMITED","location":"Glasgow","turnover":116.6,"profit":8.4,"yearEnd":"2025-12-31"},{"rank":98,"company":"FREEWORLD TRADING LIMITED","location":"Edinburgh","turnover":261.4,"profit":5.7,"yearEnd":"2025-12-31"},{"rank":99,"company":"ENVOY CAPITAL MANAGEMENT LIMITED","location":"Aberdeen","turnover":112.7,"profit":8.3,"yearEnd":"2025-03-31"},{"rank":100,"company":"THISTLE SEAFOODS LIMITED","location":"Peterhead","turnover":174.2,"profit":6.7,"yearEnd":"2025-12-31"},{"rank":101,"company":"N-ABLE TECHNOLOGIES LTD","location":"Dundee","turnover":371.5,"profit":4.7,"yearEnd":"2025-12-31"},{"rank":102,"company":"SCOT J C B LIMITED","location":"Glasgow","turnover":253.1,"profit":5.5,"yearEnd":"2025-12-31"},{"rank":103,"company":"ASHLEIGH (SCOTLAND) LIMITED","location":"Prestwick","turnover":77.2,"profit":13.3,"yearEnd":"2025-03-31"},{"rank":104,"company":"BROOKLYN TRAVEL TRADING LIMITED","location":"Glasgow","turnover":122.8,"profit":7.4,"yearEnd":"2025-12-31"},{"rank":105,"company":"LIGHTBODY OF HAMILTON LIMITED","location":"Hamilton","turnover":97.0,"profit":8.5,"yearEnd":"2025-06-28"},{"rank":106,"company":"GEORGE LESLIE LIMITED","location":"Glasgow","turnover":95.4,"profit":8.7,"yearEnd":"2026-03-31"},{"rank":107,"company":"J & D PIERCE (CONTRACTS) LTD.","location":"Beith","turnover":121.1,"profit":6.8,"yearEnd":"2025-12-31"},{"rank":108,"company":"FIFE SCOTTISH OMNIBUSES LIMITED","location":"Perth","turnover":97.3,"profit":8.4,"yearEnd":"2025-05-03"},{"rank":109,"company":"PEAK SCIENTIFIC INSTRUMENTS LIMITED","location":"Renfrew","turnover":64.2,"profit":16.1,"yearEnd":"2025-03-31"},{"rank":110,"company":"PD & MS ENERGY (ABERDEEN) LIMITED","location":"Glasgow","turnover":103.4,"profit":7.6,"yearEnd":"2025-03-31"},{"rank":111,"company":"HYDRASUN LIMITED","location":"Aberdeen","turnover":78.2,"profit":5.6,"yearEnd":"2024-12-31"},{"rank":112,"company":"VWS WESTGARTH LIMITED","location":"Glasgow","turnover":77.8,"profit":10.9,"yearEnd":"2025-12-31"},{"rank":113,"company":"HILLHOUSE QUARRY GROUP LIMITED","location":"Troon","turnover":83.8,"profit":9.3,"yearEnd":"2025-03-31"},{"rank":114,"company":"THE NORTH BRITISH DISTILLERY COMPANY LIMITED","location":"Edinburgh","turnover":89.3,"profit":8.1,"yearEnd":"2025-12-31"},{"rank":115,"company":"THE EDINBURGH INVESTMENT TRUST PUBLIC LIMITED COMPANY","location":"Edinburgh","turnover":46.3,"profit":78.2,"yearEnd":"2026-03-31"},{"rank":116,"company":"DIGBY BROWN LLP","location":"Edinburgh","turnover":52.8,"profit":26.5,"yearEnd":"2025-03-31"},{"rank":117,"company":"METROL TECHNOLOGY LIMITED","location":"Aberdeen","turnover":50.7,"profit":32.9,"yearEnd":"2025-06-30"},{"rank":118,"company":"APEX HOTELS LIMITED","location":"Edinburgh","turnover":96.0,"profit":7.4,"yearEnd":"2025-04-30"},{"rank":119,"company":"MORTON FRASER MACROBERTS LLP","location":"Edinburgh","turnover":49.5,"profit":19.2,"yearEnd":"2026-03-31"},{"rank":120,"company":"OH POLLY LTD","location":"Glasgow","turnover":68.1,"profit":10.5,"yearEnd":"2025-04-30"},{"rank":121,"company":"SCHUH LIMITED","location":"Livingston","turnover":371.0,"profit":3.7,"yearEnd":"2025-02-01"},{"rank":122,"company":"WARMWORKS SCOTLAND LLP","location":"Edinburgh","turnover":95.2,"profit":6.8,"yearEnd":"2026-03-31"},{"rank":123,"company":"TURNER & CO. (GLASGOW) LIMITED.","location":"Glasgow","turnover":104.4,"profit":6.1,"yearEnd":"2025-03-31"},{"rank":124,"company":"CALEDONIAN HERITABLE LIMITED","location":"Edinburgh","turnover":63.6,"profit":10.7,"yearEnd":"2025-10-31"},{"rank":125,"company":"THE HARBRO GROUP LTD.","location":"Turriff","turnover":159.1,"profit":4.9,"yearEnd":"2025-06-30"},{"rank":126,"company":"BELL GLOBAL PROPERTY SERVICES (UK) LTD","location":"Airdrie","turnover":218.7,"profit":4.3,"yearEnd":"2025-03-31"},{"rank":127,"company":"AMAZON DEVELOPMENT CENTRE (SCOTLAND) LIMITED","location":"Edinburgh","turnover":62.1,"profit":10.6,"yearEnd":"2025-12-31"},{"rank":128,"company":"BALHOUSIE HOLDINGS LIMITED","location":"Perth","turnover":61.0,"profit":10.9,"yearEnd":"2025-09-30"},{"rank":129,"company":"LUDDON CONSTRUCTION LIMITED","location":"Glasgow","turnover":161.7,"profit":4.5,"yearEnd":"2025-08-31"},{"rank":130,"company":"CP (ELECTRIC) LIMITED","location":"Kilmarnock","turnover":63.5,"profit":8.9,"yearEnd":"2024-12-31"},{"rank":131,"company":"MCTAGGART CONSTRUCTION LIMITED","location":"Dalry","turnover":86.8,"profit":6.4,"yearEnd":"2026-03-31"},{"rank":132,"company":"LOTHIAN BUSES LIMITED","location":"Edinburgh","turnover":210.7,"profit":4.0,"yearEnd":"2025-12-31"},{"rank":133,"company":"MCALPINE & COMPANY. LIMITED","location":"Glasgow","turnover":83.7,"profit":6.5,"yearEnd":"2025-12-31"},{"rank":134,"company":"CRUDEN INVESTMENTS LIMITED","location":"Edinburgh","turnover":120.4,"profit":4.5,"yearEnd":"2026-03-31"},{"rank":135,"company":"CIRCET HOME LIMITED","location":"Selkirk","turnover":54.4,"profit":10.2,"yearEnd":"2025-12-31"},{"rank":136,"company":"MAXI CALEDONIAN LIMITED","location":"Irvine","turnover":106.3,"profit":5.1,"yearEnd":"2025-09-30"},{"rank":137,"company":"DUNCAN FARMS LIMITED","location":"Turriff","turnover":39.7,"profit":29.1,"yearEnd":"2025-03-31"},{"rank":138,"company":"THORNTONS LAW LLP","location":"Dundee","turnover":50.1,"profit":12.2,"yearEnd":"2025-05-31"},{"rank":139,"company":"HARPER MACLEOD LLP","location":"Glasgow","turnover":43.5,"profit":16.1,"yearEnd":"2025-03-31"},{"rank":140,"company":"CAMERON GROUP (PERTH) LIMITED","location":"Perth","turnover":100.8,"profit":4.9,"yearEnd":"2026-05-31"},{"rank":141,"company":"DAVID MACBRAYNE LIMITED","location":"Gourock","turnover":364.4,"profit":3.0,"yearEnd":"2026-03-31"},{"rank":142,"company":"MACPHIE LIMITED","location":"Stonehaven","turnover":82.1,"profit":6.0,"yearEnd":"2025-03-31"},{"rank":143,"company":"ASCO UK LIMITED","location":"Aberdeen","turnover":307.0,"profit":3.1,"yearEnd":"2025-12-31"},{"rank":144,"company":"SCOTTISH WOODLANDS LIMITED","location":"Currie","turnover":119.2,"profit":4.4,"yearEnd":"2025-09-30"},{"rank":145,"company":"SINOMINE SPECIALTY FLUIDS LIMITED","location":"Aberdeen","turnover":40.2,"profit":19.7,"yearEnd":"2025-12-31"},{"rank":146,"company":"FAIRHURST GROUP LLP","location":"Glasgow","turnover":50.9,"profit":10.9,"yearEnd":"2025-03-31"},{"rank":147,"company":"WILLIAM WILSON LTD.","location":"Aberdeen","turnover":77.8,"profit":6.1,"yearEnd":"2025-07-31"},{"rank":148,"company":"SIGNATURE FLIGHT SUPPORT UK REGIONS LIMITED","location":"Edinburgh","turnover":42.5,"profit":13.3,"yearEnd":"2025-12-31"},{"rank":149,"company":"ABERDEEN & NORTHERN EGGS LIMITED","location":"Fraserburgh","turnover":52.7,"profit":9.0,"yearEnd":"2025-05-31"},{"rank":150,"company":"JACOBS & TURNER LIMITED","location":"Glasgow","turnover":140.1,"profit":3.9,"yearEnd":"2025-06-29"},{"rank":151,"company":"ETHIGEN LIMITED","location":"Glasgow","turnover":274.4,"profit":3.0,"yearEnd":"2025-03-31"},{"rank":152,"company":"PROSOURCE.IT (UK) LTD.","location":"Aberdeen","turnover":53.5,"profit":8.3,"yearEnd":"2025-06-30"},{"rank":153,"company":"MORRIS LESLIE HOLDINGS LIMITED","location":"Perth","turnover":76.3,"profit":5.7,"yearEnd":"2025-04-30"},{"rank":154,"company":"CARRIER RENTAL SYSTEMS (UK) LIMITED","location":"Livingston","turnover":53.5,"profit":8.0,"yearEnd":"2024-12-31"},{"rank":155,"company":"FUTURE  TECHNOLOGY DEVICES INTERNATIONAL LIMITED","location":"Glasgow","turnover":36.5,"profit":22.6,"yearEnd":"2025-12-31"},{"rank":156,"company":"LEITHS (SCOTLAND) LIMITED","location":"Aberdeen","turnover":89.7,"profit":4.5,"yearEnd":"2025-12-31"},{"rank":157,"company":"MV COMMERCIAL LIMITED","location":"Airdrie","turnover":68.6,"profit":5.7,"yearEnd":"2025-06-30"},{"rank":158,"company":"EAST COAST VINERS (HOLDINGS) LIMITED","location":"Stonehaven","turnover":70.7,"profit":5.5,"yearEnd":"2025-06-30"},{"rank":159,"company":"FIRST TECH LIMITED","location":"Aberdeen","turnover":72.0,"profit":5.4,"yearEnd":"2025-04-30"},{"rank":160,"company":"STATS (UK) LTD.","location":"Aberdeen","turnover":106.3,"profit":5.6,"yearEnd":"2025-03-31"},{"rank":161,"company":"SCOTTISH EVENT CAMPUS LIMITED","location":"Glasgow","turnover":54.4,"profit":6.5,"yearEnd":"2025-03-31"},{"rank":162,"company":"UNITED WHOLESALE (SCOTLAND) LIMITED","location":"Glasgow","turnover":326.5,"profit":2.3,"yearEnd":"2025-12-31"},{"rank":163,"company":"W M DONALD LIMITED","location":"Stonehaven","turnover":86.9,"profit":4.3,"yearEnd":"2026-03-31"},{"rank":164,"company":"MARITIME DEVELOPMENTS LIMITED","location":"Aberdeen","turnover":40.2,"profit":9.8,"yearEnd":"2025-03-31"},{"rank":165,"company":"TSQUARED GROUP LIMITED","location":"Glasgow","turnover":38.0,"profit":11.9,"yearEnd":"2026-03-31"},{"rank":166,"company":"ANDERSON STRATHERN LLP","location":"Edinburgh","turnover":38.8,"profit":11.4,"yearEnd":"2026-03-31"},{"rank":167,"company":"FISHERS SERVICES LIMITED","location":"Cupar","turnover":56.1,"profit":6.1,"yearEnd":"2025-12-31"},{"rank":168,"company":"SPL POWERLINES UK LIMITED","location":"Coatbridge","turnover":107.2,"profit":3.7,"yearEnd":"2025-12-31"},{"rank":169,"company":"KETTLE PRODUCE LIMITED","location":"Cupar","turnover":196.2,"profit":2.7,"yearEnd":"2025-05-31"},{"rank":170,"company":"TUV SUD LIMITED","location":"Glasgow","turnover":76.8,"profit":4.4,"yearEnd":"2025-12-31"},{"rank":171,"company":"M & D GREEN DISPENSING CHEMIST LIMITED","location":"Glasgow","turnover":71.8,"profit":4.7,"yearEnd":"2026-03-31"},{"rank":172,"company":"WALTER DAVIDSON & SONS LIMITED","location":"Blairgowrie","turnover":72.1,"profit":4.6,"yearEnd":"2026-01-31"},{"rank":173,"company":"BARRHEAD TRAVEL SERVICE LIMITED","location":"Glasgow","turnover":94.9,"profit":3.7,"yearEnd":"2025-12-31"},{"rank":174,"company":"MACKENZIE CONSTRUCTION LIMITED","location":"Glasgow","turnover":53.4,"profit":6.0,"yearEnd":"2026-03-31"},{"rank":175,"company":"MATTHEW ALGIE & COMPANY LIMITED","location":"Glasgow","turnover":66.4,"profit":4.5,"yearEnd":"2025-12-31"},{"rank":176,"company":"DEVRO (SCOTLAND) LIMITED","location":"Glasgow","turnover":47.3,"profit":6.5,"yearEnd":"2024-12-31"},{"rank":177,"company":"D. MCGHEE & SONS LIMITED","location":"Glasgow","turnover":53.8,"profit":5.4,"yearEnd":"2025-08-02"},{"rank":178,"company":"PLACES FOR PEOPLE SCOTLAND LIMITED","location":"Edinburgh","turnover":64.7,"profit":4.5,"yearEnd":"2026-03-31"},{"rank":179,"company":"ANGUS SOFT FRUITS LIMITED","location":"Arbroath","turnover":183.4,"profit":2.3,"yearEnd":"2026-04-30"},{"rank":180,"company":"THE BENRIACH DISTILLERY COMPANY LIMITED","location":"Edinburgh","turnover":35.5,"profit":9.8,"yearEnd":"2025-04-30"},{"rank":181,"company":"PROFESSIONAL BEAUTY SYSTEMS (HOLDINGS) LIMITED","location":"Renfrew","turnover":60.8,"profit":4.7,"yearEnd":"2025-09-30"},{"rank":182,"company":"JOHN G. RUSSELL (TRANSPORT) LIMITED","location":"Glasgow","turnover":96.0,"profit":3.2,"yearEnd":"2025-03-31"},{"rank":183,"company":"CLARK CONTRACTS LIMITED","location":"Paisley","turnover":125.9,"profit":2.7,"yearEnd":"2025-10-31"},{"rank":184,"company":"KNIGHT PROPERTY GROUP PLC","location":"Aberdeen","turnover":48.2,"profit":5.9,"yearEnd":"2025-12-31"},{"rank":185,"company":"RECORD U.K. LIMITED","location":"Glasgow","turnover":54.0,"profit":4.9,"yearEnd":"2025-12-31"},{"rank":186,"company":"INDIGO SUN RETAIL LTD.","location":"Stirling","turnover":38.1,"profit":7.9,"yearEnd":"2025-09-30"},{"rank":187,"company":"TOPEK SOUTHERN LIMITED","location":"Glasgow","turnover":37.0,"profit":8.3,"yearEnd":"2025-03-31"},{"rank":188,"company":"ROBERTSON METALS RECYCLING LIMITED","location":"Inverkeithing","turnover":42.5,"profit":6.3,"yearEnd":"2026-01-31"},{"rank":189,"company":"I. & H. BROWN LIMITED","location":"Perth","turnover":84.5,"profit":3.4,"yearEnd":"2025-08-31"},{"rank":190,"company":"MCPHERSON GROUP HOLDINGS LIMITED","location":"Aberdeen","turnover":53.9,"profit":4.8,"yearEnd":"2025-07-31"},{"rank":191,"company":"MACLEAN INTERNATIONAL GROUP LIMITED","location":"Aberdeen","turnover":84.6,"profit":3.3,"yearEnd":"2025-12-31"},{"rank":192,"company":"NAIRN'S OATCAKES LTD.","location":"Edinburgh","turnover":50.6,"profit":5.2,"yearEnd":"2025-05-17"},{"rank":193,"company":"UNION TECHNICAL SERVICES LTD","location":"Glasgow","turnover":38.9,"profit":7.3,"yearEnd":"2024-12-31"},{"rank":194,"company":"BANCON DEVELOPMENTS HOLDINGS LIMITED","location":"Banchory","turnover":110.7,"profit":2.6,"yearEnd":"2025-03-31"},{"rank":195,"company":"GLASGOW WHISKY LIMITED","location":"Glasgow","turnover":39.0,"profit":6.8,"yearEnd":"2025-12-31"},{"rank":196,"company":"WHITELINK SEAFOODS LIMITED","location":"Fraserburgh","turnover":75.8,"profit":3.3,"yearEnd":"2025-12-31"},{"rank":197,"company":"CITY PROPERTY GLASGOW (INVESTMENTS) LLP","location":"Glasgow","turnover":27.0,"profit":13.1,"yearEnd":"2025-03-31"},{"rank":198,"company":"KDM ENTERPRISES LIMITED","location":"Dunfermline","turnover":55.9,"profit":4.2,"yearEnd":"2025-12-31"},{"rank":199,"company":"THOMAS TUNNOCK LIMITED","location":"Glasgow","turnover":92.1,"profit":2.9,"yearEnd":"2026-02-28"},{"rank":200,"company":"FIRST MORTGAGE DIRECT LIMITED","location":"Edinburgh","turnover":34.6,"profit":7.7,"yearEnd":"2025-12-31"},{"rank":201,"company":"SPECIALIST WASTE RECYCLING LIMITED","location":"Glasgow","turnover":42.3,"profit":5.3,"yearEnd":"2025-03-31"},{"rank":202,"company":"TAYLORS INDUSTRIAL SERVICES LIMITED","location":"Aberdeen","turnover":30.9,"profit":9.0,"yearEnd":"2025-10-31"},{"rank":203,"company":"ABBOTT RISK CONSULTING LIMITED","location":"Edinburgh","turnover":47.7,"profit":4.8,"yearEnd":"2024-12-31"},{"rank":204,"company":"EMERGENCY ONE GROUP LIMITED","location":"Cumnock","turnover":66.1,"profit":3.4,"yearEnd":"2025-12-31"},{"rank":205,"company":"LINDSAYS LLP","location":"Edinburgh","turnover":29.9,"profit":9.7,"yearEnd":"2026-03-31"},{"rank":206,"company":"WILLIAM GRANT & SONS DISTILLERS LIMITED","location":"Keith","turnover":504.2,"profit":0.9,"yearEnd":"2025-12-31"},{"rank":207,"company":"THE HOUSE OF BRUAR LIMITED","location":"Pitlochry","turnover":62.4,"profit":3.7,"yearEnd":"2026-01-31"},{"rank":208,"company":"PEOPLES LIMITED","location":"Falkirk","turnover":277.6,"profit":1.3,"yearEnd":"2025-07-31"},{"rank":209,"company":"ODFJELL TECHNOLOGY (UK) LTD.","location":"Aberdeen","turnover":70.0,"profit":3.3,"yearEnd":"2025-12-31"},{"rank":210,"company":"CHISHOLM HUNTER HOLDINGS LIMITED","location":"Glasgow","turnover":61.6,"profit":3.4,"yearEnd":"2025-03-31"},{"rank":211,"company":"THOMAS JOHNSTONE LIMITED","location":"Renfrew","turnover":74.1,"profit":2.9,"yearEnd":"2025-12-31"},{"rank":212,"company":"CSM SUSTAINABLE ENERGY (HOLDINGS) LTD","location":"Aberdeen","turnover":23.0,"profit":15.2,"yearEnd":"2025-11-30"},{"rank":213,"company":"CURIA (SCOTLAND) LIMITED","location":"Glasgow","turnover":25.6,"profit":11.6,"yearEnd":"2024-12-31"},{"rank":214,"company":"TULLOCH HOMES LTD.","location":"Elgin","turnover":55.7,"profit":3.7,"yearEnd":"2026-05-31"},{"rank":215,"company":"TRANSCAL HOLDINGS LIMITED","location":"Livingston","turnover":30.6,"profit":7.8,"yearEnd":"2026-03-31"},{"rank":216,"company":"SEATEC UK LIMITED","location":"Glasgow","turnover":41.6,"profit":4.8,"yearEnd":"2025-12-31"},{"rank":217,"company":"GLEN MORAY DISTILLERY LIMITED","location":"Bathgate","turnover":31.4,"profit":7.2,"yearEnd":"2025-12-31"},{"rank":218,"company":"FARID HILLEND ENGINEERING LIMITED","location":"Dunfermline","turnover":46.8,"profit":4.3,"yearEnd":"2025-12-31"},{"rank":219,"company":"THE ALBEX GROUP LIMITED","location":"Paisley","turnover":365.3,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":220,"company":"RAD LIMITED","location":"Cumnock","turnover":43.3,"profit":4.4,"yearEnd":"2025-06-30"},{"rank":221,"company":"ANDRON CONTRACT SERVICES LIMITED","location":"Aberdeen","turnover":84.1,"profit":2.4,"yearEnd":"2025-11-30"},{"rank":222,"company":"GUITAR GUITAR LIMITED","location":"Paisley","turnover":48.9,"profit":4.0,"yearEnd":"2025-05-31"},{"rank":223,"company":"FES HOLDINGS LIMITED","location":"Stirling","turnover":145.7,"profit":1.6,"yearEnd":"2025-08-31"},{"rank":224,"company":"C.J. LANG & SON LIMITED","location":"Dundee","turnover":254.5,"profit":0.8,"yearEnd":"2025-04-28"},{"rank":225,"company":"DRON & DICKSON GROUP LIMITED","location":"Stirling","turnover":62.7,"profit":2.9,"yearEnd":"2025-05-31"},{"rank":226,"company":"GLASGOW PRESTWICK AIRPORT LIMITED","location":"Prestwick","turnover":59.1,"profit":3.1,"yearEnd":"2026-03-31"},{"rank":227,"company":"SIMON HOWIE BUTCHERS LIMITED","location":"Perth","turnover":37.7,"profit":5.1,"yearEnd":"2026-01-31"},{"rank":228,"company":"STRATHBERRY GROUP LIMITED","location":"Edinburgh","turnover":36.4,"profit":5.2,"yearEnd":"2025-04-30"},{"rank":229,"company":"DAVIDSON BROTHERS (SHOTTS) LIMITED","location":"Shotts","turnover":56.7,"profit":3.1,"yearEnd":"2025-07-31"},{"rank":230,"company":"STARFISH 9 LTD","location":"Motherwell","turnover":26.4,"profit":8.1,"yearEnd":"2025-03-31"},{"rank":231,"company":"NORTHCARE (SCOTLAND) LTD.","location":"Glasgow","turnover":42.9,"profit":4.1,"yearEnd":"2025-11-30"},{"rank":232,"company":"SKYRORA VENTURES LIMITED","location":"Glasgow","turnover":36.1,"profit":5.2,"yearEnd":"2024-12-31"},{"rank":233,"company":"S.M. BAYNE & COMPANY LIMITED","location":"Lochgelly","turnover":51.3,"profit":3.4,"yearEnd":"2025-03-31"},{"rank":234,"company":"ALLIANCE WITAN PLC","location":"Dundee","turnover":null,"profit":235.1,"yearEnd":"2025-12-31"},{"rank":235,"company":"GAC SERVICES (UK) LTD","location":"Grangemouth","turnover":45.8,"profit":3.9,"yearEnd":"2025-12-31"},{"rank":236,"company":"LINEAR UK GROUP LIMITED","location":"Motherwell","turnover":78.3,"profit":2.3,"yearEnd":"2025-09-30"},{"rank":237,"company":"MISSILES & SPACE BATTERIES LIMITED","location":"Coatbridge","turnover":27.9,"profit":7.0,"yearEnd":"2025-12-31"},{"rank":238,"company":"FILM-OCEAN LIMITED","location":"Ellon","turnover":28.6,"profit":6.8,"yearEnd":"2025-12-31"},{"rank":239,"company":"SIX BY NICO (HOLDINGS) LIMITED","location":"Glasgow","turnover":40.4,"profit":4.2,"yearEnd":"2025-06-29"},{"rank":240,"company":"OEG OFFSHORE UK LIMITED","location":"Inverurie","turnover":31.7,"profit":5.6,"yearEnd":"2025-12-31"},{"rank":241,"company":"PROCAST BUILDING CONTRACTORS LTD.","location":"Hamilton","turnover":55.6,"profit":2.9,"yearEnd":"2026-03-31"},{"rank":242,"company":"THE CRESS COMPANY (SCOTLAND) LIMITED","location":"Dunfermline","turnover":59.8,"profit":2.7,"yearEnd":"2025-12-31"},{"rank":243,"company":"UNITED AUCTIONS GROUP LIMITED","location":"Stirling","turnover":32.9,"profit":5.3,"yearEnd":"2025-12-31"},{"rank":244,"company":"GRANGE QUARRY LIMITED","location":"Lockerbie","turnover":30.0,"profit":6.1,"yearEnd":"2025-03-31"},{"rank":245,"company":"MOTEL ONE (SCOTLAND) LIMITED","location":"Edinburgh","turnover":28.5,"profit":6.4,"yearEnd":"2024-12-31"},{"rank":246,"company":"PEOPLES ECOSSE LIMITED","location":"Falkirk","turnover":107.5,"profit":1.5,"yearEnd":"2025-07-31"},{"rank":247,"company":"FREEAGENT CENTRAL LTD","location":"Edinburgh","turnover":33.2,"profit":5.2,"yearEnd":"2025-12-31"},{"rank":248,"company":"EMTEC GROUP LIMITED","location":"Hamilton","turnover":95.0,"profit":1.7,"yearEnd":"2025-12-31"},{"rank":249,"company":"VEGWARE LIMITED","location":"Edinburgh","turnover":42.1,"profit":3.8,"yearEnd":"2025-12-31"},{"rank":250,"company":"BEER52 LIMITED","location":"Edinburgh","turnover":39.7,"profit":4.2,"yearEnd":"2025-06-30"},{"rank":251,"company":"GLEANER LIMITED","location":"Elgin","turnover":113.3,"profit":1.3,"yearEnd":"2025-06-30"},{"rank":252,"company":"PACKAGING WITH ROBOTS LTD","location":"Bellshill","turnover":30.3,"profit":5.7,"yearEnd":"2025-12-31"},{"rank":253,"company":"HCS CONTROL SYSTEMS GROUP LIMITED","location":"Glenrothes","turnover":27.7,"profit":6.4,"yearEnd":"2025-12-31"},{"rank":254,"company":"STIRLING ANGLIAN PHARMACEUTICALS LIMITED","location":"Glasgow","turnover":26.2,"profit":6.9,"yearEnd":"2025-12-31"},{"rank":255,"company":"SIGNATORY VINTAGE SCOTCH WHISKY COMPANY LIMITED","location":"Pitlochry","turnover":19.0,"profit":13.4,"yearEnd":"2026-03-31"},{"rank":256,"company":"DRUM DEVELOPMENT GROUP LIMITED","location":"Aberdeen","turnover":34.6,"profit":4.6,"yearEnd":"2025-12-31"},{"rank":257,"company":"SEAFOOD ECOSSE LIMITED","location":"Aberdeen","turnover":48.2,"profit":3.2,"yearEnd":"2024-12-31"},{"rank":258,"company":"RUSSELL HOLDINGS (SCOTLAND) LTD","location":"Glasgow","turnover":29.2,"profit":5.9,"yearEnd":"2025-12-31"},{"rank":259,"company":"BTO SOLICITORS LLP","location":"Glasgow","turnover":23.1,"profit":7.9,"yearEnd":"2026-03-31"},{"rank":260,"company":"SCOTTISH FOOTBALL ASSOCIATION LIMITED (THE)","location":"Glasgow","turnover":80.0,"profit":2.0,"yearEnd":"2025-12-31"},{"rank":261,"company":"GLASGOW PRIVATE HIRE LIMITED","location":"Glasgow","turnover":19.5,"profit":12.1,"yearEnd":"2025-11-30"},{"rank":262,"company":"DONALDSON TIMBER ENGINEERING LIMITED","location":"Glenrothes","turnover":80.4,"profit":1.9,"yearEnd":"2025-09-30"},{"rank":263,"company":"STRACHANS LIMITED","location":"Peterhead","turnover":70.2,"profit":2.2,"yearEnd":"2025-12-31"},{"rank":264,"company":"CITY GATE CONSTRUCTION (SCOTLAND) LIMITED","location":"Paisley","turnover":37.5,"profit":4.2,"yearEnd":"2025-04-30"},{"rank":265,"company":"ENTIER LIMITED","location":"Westhill","turnover":69.7,"profit":2.1,"yearEnd":"2025-09-30"},{"rank":266,"company":"ABBEY (UK) TRAVEL LIMITED","location":"Edinburgh","turnover":41.8,"profit":3.4,"yearEnd":"2025-12-31"},{"rank":267,"company":"MOTIVE RENTALS LTD.","location":"Banff","turnover":30.6,"profit":5.2,"yearEnd":"2025-12-31"},{"rank":268,"company":"ABBOTSFORD CARE (GLENROTHES) LIMITED","location":"Kirkcaldy","turnover":18.4,"profit":12.3,"yearEnd":"2025-03-31"},{"rank":269,"company":"VENESKY-BROWN RECRUITMENT LTD.","location":"Edinburgh","turnover":108.0,"profit":1.1,"yearEnd":"2025-09-30"},{"rank":270,"company":"SPEYMALT WHISKY DISTRIBUTORS LIMITED","location":"Elgin","turnover":29.0,"profit":5.3,"yearEnd":"2026-02-28"},{"rank":271,"company":"W.P.BRUCE LIMITED","location":"Blairgowrie","turnover":23.3,"profit":7.2,"yearEnd":"2025-06-30"},{"rank":272,"company":"GRAHAMS THE FAMILY DAIRY GROUP LIMITED","location":"Stirling","turnover":154.9,"profit":0.7,"yearEnd":"2025-03-31"},{"rank":273,"company":"STEWARTS PRODUCE LIMITED","location":"Perth","turnover":43.8,"profit":3.1,"yearEnd":"2025-05-31"},{"rank":274,"company":"STEDER GROUP (UK) LIMITED","location":"Glasgow","turnover":33.7,"profit":4.4,"yearEnd":"2025-12-31"},{"rank":275,"company":"ECG BUILDING MAINTENANCE LIMITED","location":"Glasgow","turnover":65.4,"profit":2.1,"yearEnd":"2025-12-31"},{"rank":276,"company":"MCINROY & WOOD LIMITED","location":"Haddington","turnover":20.0,"profit":9.3,"yearEnd":"2025-04-30"},{"rank":277,"company":"BAILLIE WINDFARM LIMITED","location":"Glasgow","turnover":18.4,"profit":11.0,"yearEnd":"2024-12-31"},{"rank":278,"company":"D. GEDDES (FARMS) LIMITED","location":"Arbroath","turnover":32.0,"profit":4.5,"yearEnd":"2025-12-31"},{"rank":279,"company":"SHIN-ETSU HANDOTAI EUROPE LIMITED","location":"Livingston","turnover":236.5,"profit":-2.3,"yearEnd":"2025-12-31"},{"rank":280,"company":"MUNRO HEALTHCARE GROUP LIMITED","location":"Glasgow","turnover":78.6,"profit":1.6,"yearEnd":"2025-03-31"},{"rank":281,"company":"CRAIG GROUP LIMITED","location":"Aberdeen","turnover":189.9,"profit":0.1,"yearEnd":"2025-04-30"},{"rank":282,"company":"KILTANE LIMITED","location":"Glasgow","turnover":25.0,"profit":6.2,"yearEnd":"2025-12-31"},{"rank":283,"company":"AFG MEDIA LTD","location":"Edinburgh","turnover":48.1,"profit":2.7,"yearEnd":"2025-11-30"},{"rank":284,"company":"WM HAMILTON & SONS LIMITED","location":"Larkhall","turnover":21.4,"profit":7.7,"yearEnd":"2026-03-31"},{"rank":285,"company":"DIONA CONSTRUCTION LTD.","location":"Glasgow","turnover":23.6,"profit":6.3,"yearEnd":"2025-03-31"},{"rank":286,"company":"CLYDE & CO (SCOTLAND) LLP","location":"Edinburgh","turnover":21.5,"profit":7.5,"yearEnd":"2025-04-30"},{"rank":287,"company":"COMMSWORLD LIMITED","location":"Newbridge","turnover":36.9,"profit":3.6,"yearEnd":"2025-12-31"},{"rank":288,"company":"HUB SOUTH WEST SCOTLAND LIMITED","location":"Glasgow","turnover":119.0,"profit":0.5,"yearEnd":"2025-12-31"},{"rank":289,"company":"STAR REFRIGERATION LIMITED","location":"Glasgow","turnover":80.4,"profit":1.4,"yearEnd":"2025-12-31"},{"rank":290,"company":"BROWNS MANUFACTURING LIMITED","location":"Sanquhar","turnover":134.5,"profit":0.2,"yearEnd":"2025-12-31"},{"rank":291,"company":"STV TELEVISION LIMITED","location":"Glasgow","turnover":176.9,"profit":-1.2,"yearEnd":"2025-12-31"},{"rank":292,"company":"D J ALEXANDER LETTINGS LIMITED","location":"Edinburgh","turnover":20.1,"profit":7.8,"yearEnd":"2024-12-31"},{"rank":293,"company":"GRANDHOLM PRODUCTION SERVICES LIMITED","location":"Glasgow","turnover":60.6,"profit":2.0,"yearEnd":"2024-12-31"},{"rank":294,"company":"DOLBY MEDICAL HOME RESPIRATORY CARE LIMITED","location":"Stirling","turnover":39.7,"profit":3.1,"yearEnd":"2025-12-31"},{"rank":295,"company":"ORIGO SERVICES LIMITED","location":"Edinburgh","turnover":20.5,"profit":7.6,"yearEnd":"2025-12-31"},{"rank":296,"company":"G & A BARNIE GROUP LIMITED","location":"Inverness","turnover":52.9,"profit":2.2,"yearEnd":"2025-04-30"},{"rank":297,"company":"THREE60 EPCC LIMITED","location":"Aberdeen","turnover":41.4,"profit":2.8,"yearEnd":"2025-12-31"},{"rank":298,"company":"COMPASS BUILDING AND CONSTRUCTION SERVICES LTD","location":"Inverness","turnover":38.4,"profit":3.1,"yearEnd":"2025-09-30"},{"rank":299,"company":"ADVANCE GLOBAL RECRUITMENT LTD","location":"Edinburgh","turnover":48.7,"profit":2.4,"yearEnd":"2025-12-31"},{"rank":300,"company":"SCOTTISH LEATHER GROUP LIMITED","location":"Bridge Of Weir","turnover":99.5,"profit":0.7,"yearEnd":"2025-03-31"},{"rank":301,"company":"PARS GROUP LTD.","location":"Dunfermline","turnover":22.0,"profit":6.2,"yearEnd":"2025-06-30"},{"rank":302,"company":"SPARK OF GENIUS (TRAINING) LTD.","location":"Paisley","turnover":20.0,"profit":7.6,"yearEnd":"2025-09-30"},{"rank":303,"company":"BUCCLEUCH ESTATES (THE) LIMITED","location":"Selkirk","turnover":10.2,"profit":11.9,"yearEnd":"2025-10-31"},{"rank":304,"company":"M & H CARRIERS (ABERDEEN) LIMITED","location":"Aberdeen","turnover":38.3,"profit":3.1,"yearEnd":"2025-03-31"},{"rank":305,"company":"RENAISSANCE CARE (SCOTLAND) LIMITED","location":"Musselburgh","turnover":52.5,"profit":2.2,"yearEnd":"2025-11-30"},{"rank":306,"company":"HYDRO GROUP LIMITED","location":"Aberdeen","turnover":22.3,"profit":5.8,"yearEnd":"2024-12-31"},{"rank":307,"company":"JOHN G. MACKINTOSH LIMITED","location":"Loanhead","turnover":41.0,"profit":2.7,"yearEnd":"2025-03-31"},{"rank":308,"company":"THE TPS HEALTHCARE GROUP LIMITED","location":"Glasgow","turnover":72.4,"profit":1.3,"yearEnd":"2025-03-31"},{"rank":309,"company":"ALPHA DATA PARALLEL SYSTEMS (HOLDINGS) LIMITED","location":"Edinburgh","turnover":22.7,"profit":5.5,"yearEnd":"2025-11-30"},{"rank":310,"company":"BANNERMAN COMPANY LIMITED","location":"Tain","turnover":34.1,"profit":3.4,"yearEnd":"2026-01-31"},{"rank":311,"company":"NATIONALTRUST FOR SCOTLAND ENTERPRISES LTD.","location":"Edinburgh","turnover":24.1,"profit":5.2,"yearEnd":"2026-02-28"},{"rank":312,"company":"GLEN GRANT LIMITED","location":"Aberlour","turnover":159.3,"profit":-40.9,"yearEnd":"2025-12-31"},{"rank":313,"company":"R.M. EASDALE & COMPANY LIMITED","location":"Glasgow","turnover":91.0,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":314,"company":"TERASAKI ELECTRIC (EUROPE) LIMITED","location":"Clydebank","turnover":35.4,"profit":3.2,"yearEnd":"2026-03-31"},{"rank":315,"company":"HOWCO GROUP PLC","location":"Glasgow","turnover":111.3,"profit":-0.1,"yearEnd":"2026-03-31"},{"rank":316,"company":"KORALA ASSOCIATES LIMITED","location":"Edinburgh","turnover":21.3,"profit":6.0,"yearEnd":"2025-06-30"},{"rank":317,"company":"BRIGGS COMMERCIAL LIMITED","location":"Burntisland","turnover":75.5,"profit":1.1,"yearEnd":"2025-03-31"},{"rank":318,"company":"ROBERT CULLEN LIMITED","location":"Glasgow","turnover":26.6,"profit":4.4,"yearEnd":"2025-12-31"},{"rank":319,"company":"FAILTE GROUP LIMITED","location":"Glasgow","turnover":31.5,"profit":3.4,"yearEnd":"2026-01-31"},{"rank":320,"company":"PATERSONS QUARRIES LIMITED","location":"Coatbridge","turnover":72.5,"profit":1.0,"yearEnd":"2025-11-30"},{"rank":321,"company":"INVERLUSSA SHELLFISH COMPANY LIMITED","location":"Isle Of Mull","turnover":22.7,"profit":5.0,"yearEnd":"2025-03-31"},{"rank":322,"company":"D R COLLIN & SON LIMITED","location":"Eyemouth","turnover":51.7,"profit":1.9,"yearEnd":"2025-04-30"},{"rank":323,"company":"EARLS GATE UTILITIES LIMITED","location":"Grangemouth","turnover":19.1,"profit":6.6,"yearEnd":"2025-12-31"},{"rank":324,"company":"DALKEITH RETAIL CENTRE LIMITED","location":"Dalkeith","turnover":99.6,"profit":-0.0,"yearEnd":"2025-12-31"},{"rank":325,"company":"HUB NORTH SCOTLAND LIMITED","location":"Edinburgh","turnover":61.0,"profit":1.4,"yearEnd":"2025-12-31"},{"rank":326,"company":"IOMART MANAGED SERVICES LIMITED","location":"Glasgow","turnover":87.6,"profit":0.5,"yearEnd":"2025-03-31"},{"rank":327,"company":"CELTIC PLC","location":"Glasgow","turnover":111.0,"profit":-6.6,"yearEnd":"2026-06-30"},{"rank":328,"company":"FIFE CREAMERY LIMITED","location":"Kirkcaldy","turnover":46.5,"profit":2.0,"yearEnd":"2025-09-30"},{"rank":329,"company":"CAPRICORN ENERGY PLC","location":"Edinburgh","turnover":100.3,"profit":-3.4,"yearEnd":"2025-12-31"},{"rank":330,"company":"GILLESPIE MACANDREW LLP","location":"Edinburgh","turnover":20.0,"profit":5.7,"yearEnd":"2026-02-28"},{"rank":331,"company":"PG PAPER COMPANY LTD.","location":"Kilmacolm","turnover":64.6,"profit":1.0,"yearEnd":"2025-03-31"},{"rank":332,"company":"MPACT GROUP LTD","location":"Loanhead","turnover":26.9,"profit":3.9,"yearEnd":"2025-03-31"},{"rank":333,"company":"CALL-IN HOMECARE LIMITED","location":"Edinburgh","turnover":30.4,"profit":3.3,"yearEnd":"2025-12-31"},{"rank":334,"company":"CALEDONIAN PLYWOOD COMPANY LTD.","location":"Glasgow","turnover":53.8,"profit":1.4,"yearEnd":"2026-05-31"},{"rank":335,"company":"ETB TECHNOLOGIES LIMITED","location":"Dalbeattie","turnover":20.5,"profit":5.3,"yearEnd":"2025-12-31"},{"rank":336,"company":"NETHERTON TRACTORS LIMITED","location":"Forfar","turnover":53.4,"profit":1.5,"yearEnd":"2025-06-30"},{"rank":337,"company":"GRAMPIAN CONTINENTAL LIMITED","location":"Aberdeen","turnover":34.0,"profit":2.7,"yearEnd":"2025-03-31"},{"rank":338,"company":"BLACKADDERS LLP","location":"Dundee","turnover":18.2,"profit":6.2,"yearEnd":"2025-03-31"},{"rank":339,"company":"FLEAR & THOMSON LIMITED","location":"Dunfermline","turnover":70.5,"profit":0.7,"yearEnd":"2025-03-31"},{"rank":340,"company":"LOMOND FINE FOODS LIMITED","location":"Glasgow","turnover":51.2,"profit":1.6,"yearEnd":"2025-12-31"},{"rank":341,"company":"NWH GROUP LIMITED","location":"Dalkeith","turnover":61.1,"profit":1.1,"yearEnd":"2025-09-30"},{"rank":342,"company":"LAING THE JEWELLER (GLASGOW) LIMITED","location":"Glasgow","turnover":73.7,"profit":0.7,"yearEnd":"2025-05-31"},{"rank":343,"company":"C R ENCAPSULATION LIMITED","location":"Aberdeen","turnover":11.8,"profit":4.3,"yearEnd":"2024-12-31"},{"rank":344,"company":"ENVIROCLEAN (SCOTLAND) LIMITED","location":"Glasgow","turnover":39.5,"profit":2.2,"yearEnd":"2025-12-31"},{"rank":345,"company":"CRB CUNNINGHAMS LIMITED","location":"Loanhead","turnover":17.1,"profit":6.4,"yearEnd":"2025-12-31"},{"rank":346,"company":"JOHN GUNN & SONS LIMITED","location":"Lybster","turnover":15.2,"profit":7.2,"yearEnd":"2025-08-31"},{"rank":347,"company":"BEEKS FINANCIAL CLOUD LIMITED","location":"Renfrew","turnover":35.9,"profit":2.6,"yearEnd":"2025-06-30"},{"rank":348,"company":"HAMILTON ROSS HOLDINGS LIMITED","location":"Lanark","turnover":62.4,"profit":0.9,"yearEnd":"2026-02-28"},{"rank":349,"company":"ROSLIN CELL THERAPIES LIMITED","location":"Edinburgh","turnover":36.2,"profit":2.5,"yearEnd":"2025-12-31"},{"rank":350,"company":"EDINBURGH INNOVATIONS LIMITED","location":"Edinburgh","turnover":33.7,"profit":2.7,"yearEnd":"2025-07-31"},{"rank":351,"company":"SERICA ENERGY CHINOOK LIMITED","location":"Aberdeen","turnover":97.8,"profit":-42.6,"yearEnd":"2025-12-31"},{"rank":352,"company":"MULHOLLAND CONTRACTS LIMITED","location":"West Calder","turnover":47.4,"profit":1.6,"yearEnd":"2025-07-31"},{"rank":353,"company":"RANDOLPH HILL NURSING HOMES (SCOTLAND) LIMITED","location":"Edinburgh","turnover":33.4,"profit":2.7,"yearEnd":"2026-03-31"},{"rank":354,"company":"CAKE DECOR LTD","location":"Glasgow","turnover":27.6,"profit":3.4,"yearEnd":"2025-12-31"},{"rank":355,"company":"EVCS HOLDINGS LIMITED","location":"Glasgow","turnover":39.5,"profit":2.1,"yearEnd":"2025-12-31"},{"rank":356,"company":"ITHACA ENERGY (UK) LIMITED","location":"Aberdeen","turnover":93.7,"profit":-13.3,"yearEnd":"2025-12-31"},{"rank":357,"company":"CLEAR BUSINESS WATER LIMITED","location":"Glasgow","turnover":84.8,"profit":-1.2,"yearEnd":"2025-04-30"},{"rank":358,"company":"JARVIE PLANT GROUP LIMITED","location":"Grangemouth","turnover":34.2,"profit":2.5,"yearEnd":"2025-12-31"},{"rank":359,"company":"INVER HOUSE DISTILLERS LIMITED","location":"Airdrie","turnover":88.3,"profit":-4.0,"yearEnd":"2025-09-30"},{"rank":360,"company":"AVONDALE CARE (SCOTLAND) LIMITED","location":"Falkirk","turnover":21.3,"profit":4.5,"yearEnd":"2025-04-30"},{"rank":361,"company":"CVH SPIRITS LIMITED","location":"Glasgow","turnover":81.9,"profit":-0.7,"yearEnd":"2025-06-30"},{"rank":362,"company":"BARONY INTERNATIONAL LIMITED","location":"Irvine","turnover":41.1,"profit":1.8,"yearEnd":"2024-12-31"},{"rank":363,"company":"HIGHLAND INDUSTRIAL SUPPLIES LIMITED","location":"Inverness","turnover":73.7,"profit":0.2,"yearEnd":"2026-01-31"},{"rank":364,"company":"VEITCHI (HOLDINGS) LIMITED","location":"Glasgow","turnover":34.0,"profit":2.4,"yearEnd":"2025-11-30"},{"rank":365,"company":"SALTIRE FACILITIES MANAGEMENT LIMITED","location":"Bellshill","turnover":34.5,"profit":2.4,"yearEnd":"2026-03-31"},{"rank":366,"company":"J.C. PEACOCK & CO., LIMITED","location":"Ayr","turnover":37.7,"profit":2.1,"yearEnd":"2025-04-30"},{"rank":367,"company":"SOUTHEAST TRADERS LIMITED","location":"Glasgow","turnover":49.1,"profit":1.3,"yearEnd":"2025-10-31"},{"rank":368,"company":"T D C (ABERDEEN) LIMITED","location":"Aberdeen","turnover":36.5,"profit":2.2,"yearEnd":"2025-09-30"},{"rank":369,"company":"FOODSERVICE EQUIPMENT MARKETING LIMITED","location":"Glasgow","turnover":21.9,"profit":4.2,"yearEnd":"2025-12-31"},{"rank":370,"company":"A K P SCOTLAND LIMITED","location":"Glasgow","turnover":31.1,"profit":2.7,"yearEnd":"2026-03-31"},{"rank":371,"company":"SMITH ANDERSON GROUP LIMITED","location":"Kirkcaldy","turnover":40.1,"profit":1.8,"yearEnd":"2025-09-30"},{"rank":372,"company":"TULLIBARDINE LIMITED","location":"Edinburgh","turnover":32.1,"profit":2.5,"yearEnd":"2025-12-31"},{"rank":373,"company":"IQA OPERATIONS GROUP LIMITED","location":"Edinburgh","turnover":31.1,"profit":2.7,"yearEnd":"2025-12-31"},{"rank":374,"company":"BEATSONS BUILDING SUPPLIES LIMITED","location":"Alloa","turnover":39.9,"profit":1.8,"yearEnd":"2025-12-31"},{"rank":375,"company":"FERRING CONTROLLED THERAPEUTICS LIMITED","location":"Glasgow","turnover":54.4,"profit":0.8,"yearEnd":"2025-12-31"},{"rank":376,"company":"NORSCOT TRUCK AND VAN LIMITED","location":"Aberdeen","turnover":40.5,"profit":1.7,"yearEnd":"2025-12-31"},{"rank":377,"company":"CONSARC ENGINEERING LIMITED","location":"Motherwell","turnover":21.6,"profit":4.0,"yearEnd":"2025-12-31"},{"rank":378,"company":"DAVID SMITH CONTRACTORS LTD.","location":"Fraserburgh","turnover":22.2,"profit":3.8,"yearEnd":"2025-04-30"},{"rank":379,"company":"CKD GALBRAITH LLP","location":"Edinburgh","turnover":17.8,"profit":4.9,"yearEnd":"2025-03-31"},{"rank":380,"company":"HENRYS (GLASGOW) LIMITED","location":"Glasgow","turnover":58.1,"profit":0.6,"yearEnd":"2025-12-31"},{"rank":381,"company":"HALSPAN LIMITED","location":"Bo'Ness","turnover":22.8,"profit":3.6,"yearEnd":"2026-01-31"},{"rank":382,"company":"SIMPSON OILS LIMITED","location":"Wick","turnover":61.9,"profit":0.4,"yearEnd":"2025-10-31"},{"rank":383,"company":"ORD INDUSTRIAL & COMMERCIAL SUPPLIES LIMITED","location":"Muir Of Ord","turnover":20.1,"profit":4.3,"yearEnd":"2026-03-31"},{"rank":384,"company":"KILMAC LTD","location":"Dundee","turnover":32.9,"profit":2.3,"yearEnd":"2025-09-30"},{"rank":385,"company":"CHAP LIMITED","location":"Westhill","turnover":65.8,"profit":-0.6,"yearEnd":"2025-09-30"},{"rank":386,"company":"BRIDGEND LIMITED","location":"Kilwinning","turnover":52.0,"profit":0.8,"yearEnd":"2025-03-31"},{"rank":387,"company":"HELIX WELL OPS (U.K.) LIMITED","location":"Aberdeen","turnover":73.1,"profit":-24.2,"yearEnd":"2025-12-31"},{"rank":388,"company":"DICKIE & MOORE CONSTRUCTION LIMITED","location":"Glasgow","turnover":34.7,"profit":2.0,"yearEnd":"2026-03-31"},{"rank":389,"company":"RICHARD AUSTIN ALLOYS (NORTHERN) LIMITED","location":"Glasgow","turnover":51.0,"profit":0.8,"yearEnd":"2025-03-31"},{"rank":390,"company":"PACIFIC CARE LIMITED","location":"Glasgow","turnover":16.6,"profit":4.9,"yearEnd":"2025-04-30"},{"rank":391,"company":"FARMER AUTOCARE LIMITED","location":"Edinburgh","turnover":22.0,"profit":3.5,"yearEnd":"2025-07-31"},{"rank":392,"company":"MACDUFF SHIPYARDS LIMITED","location":"Macduff","turnover":30.4,"profit":2.3,"yearEnd":"2026-02-28"},{"rank":393,"company":"KILTEARN PARTNERS LLP","location":"Edinburgh","turnover":9.8,"profit":5.3,"yearEnd":"2026-03-31"},{"rank":394,"company":"CHRYSTAL PETROLEUM COMPANY LIMITED","location":"Kirkcaldy","turnover":42.2,"profit":1.2,"yearEnd":"2025-06-30"},{"rank":395,"company":"QUALITY FOOD PRODUCTS (ABERDEEN) LIMITED","location":"Aberdeen","turnover":32.4,"profit":2.1,"yearEnd":"2025-08-31"},{"rank":396,"company":"SSF SHETLAND LIMITED","location":"Stirling","turnover":65.7,"profit":-6.5,"yearEnd":"2025-12-31"},{"rank":397,"company":"RYDEN LLP","location":"Edinburgh","turnover":13.9,"profit":5.1,"yearEnd":"2026-03-31"},{"rank":398,"company":"EASTERTON LIMITED","location":"Stirling","turnover":25.6,"profit":2.8,"yearEnd":"2025-12-31"},{"rank":399,"company":"GARRIOCK BROS LIMITED","location":"Shetland","turnover":19.0,"profit":4.2,"yearEnd":"2026-03-31"},{"rank":400,"company":"TOMATIN DISTILLERY COMPANY LIMITED,(THE)","location":"Inverness","turnover":19.3,"profit":4.1,"yearEnd":"2025-12-31"},{"rank":401,"company":"SPACERIGHT EUROPE LIMITED","location":"Glasgow","turnover":22.6,"profit":3.2,"yearEnd":"2025-12-31"},{"rank":402,"company":"HF GROUP LIMITED","location":"Glasgow","turnover":48.1,"profit":0.8,"yearEnd":"2026-03-31"},{"rank":403,"company":"DUNNS FOOD & DRINKS LIMITED","location":"Glasgow","turnover":45.0,"profit":0.9,"yearEnd":"2025-09-30"},{"rank":404,"company":"ALLIANCE WINE GROUP LIMITED","location":"Beith","turnover":41.5,"profit":1.1,"yearEnd":"2025-05-31"},{"rank":405,"company":"WATSON-TOWERS (HOLDINGS) LIMITED","location":"Coatbridge","turnover":24.0,"profit":2.9,"yearEnd":"2025-03-31"},{"rank":406,"company":"COMMERCIAL PROPERTY MAINTENANCE SERVICES LIMITED","location":"Johnstone","turnover":31.6,"profit":2.0,"yearEnd":"2025-05-31"},{"rank":407,"company":"ALGO (BLAIRGOWRIE) LIMITED","location":"Perth","turnover":39.4,"profit":1.3,"yearEnd":"2026-06-30"},{"rank":408,"company":"CCL LOGISTICS LIMITED","location":"Troon","turnover":42.5,"profit":0.9,"yearEnd":"2025-12-31"},{"rank":409,"company":"PAT MUNRO (ALNESS) LIMITED","location":"Alness","turnover":39.7,"profit":1.3,"yearEnd":"2025-03-31"},{"rank":410,"company":"STREAMLINE SHIPPING GROUP LIMITED","location":"Aberdeen","turnover":45.2,"profit":0.8,"yearEnd":"2025-12-31"},{"rank":411,"company":"MANSFIELD CARE GROUP LIMITED","location":"Edinburgh","turnover":18.5,"profit":4.0,"yearEnd":"2025-03-31"},{"rank":412,"company":"DIRECTIONAL DRILLING CONSULTANTS LIMITED","location":"Edinburgh","turnover":24.0,"profit":2.8,"yearEnd":"2025-12-31"},{"rank":413,"company":"MACTAGGART SCOTT (HOLDINGS) LIMITED","location":"Loanhead","turnover":59.6,"profit":-3.0,"yearEnd":"2025-04-30"},{"rank":414,"company":"GREENPOWER (CARRAIG GHEAL) LIMITED","location":"Alloa","turnover":17.0,"profit":4.3,"yearEnd":"2025-12-31"},{"rank":415,"company":"GEOACTIVE LIMITED","location":"Aberdeen","turnover":13.0,"profit":4.6,"yearEnd":"2025-12-31"},{"rank":416,"company":"IMET ALLOYS GROUP LIMITED","location":"Livingston","turnover":52.8,"profit":0.1,"yearEnd":"2025-12-31"},{"rank":417,"company":"EIS WASTE SERVICES LIMITED","location":"Aberdeen","turnover":17.1,"profit":4.2,"yearEnd":"2025-04-30"},{"rank":418,"company":"SPACE SOLUTIONS (SCOTLAND) LIMITED","location":"Aberdeen","turnover":36.9,"profit":1.4,"yearEnd":"2025-06-30"},{"rank":419,"company":"ROLLSTUD LIMITED","location":"Aberdeen","turnover":30.1,"profit":2.0,"yearEnd":"2025-05-31"},{"rank":420,"company":"WRIGHT JOHNSTON & MACKENZIE LLP","location":"Glasgow","turnover":14.4,"profit":4.5,"yearEnd":"2025-04-30"},{"rank":421,"company":"SALTIRE CONNECT LIMITED","location":"Edinburgh","turnover":19.0,"profit":3.7,"yearEnd":"2024-12-31"},{"rank":422,"company":"CHARLES TENNANT & COMPANY, LIMITED","location":"Glasgow","turnover":33.7,"profit":1.6,"yearEnd":"2025-12-31"},{"rank":423,"company":"THE PAINT SHED LIMITED","location":"Stirling","turnover":27.1,"profit":2.3,"yearEnd":"2025-12-31"},{"rank":424,"company":"VALNEVA SCOTLAND LIMITED","location":"Edinburgh","turnover":54.1,"profit":-5.4,"yearEnd":"2025-12-31"},{"rank":425,"company":"INGRAM MOTORING GROUP LIMITED","location":"Kilmarnock","turnover":49.1,"profit":0.1,"yearEnd":"2025-12-31"},{"rank":426,"company":"J K R CONTRACTORS LTD.","location":"Ellon","turnover":33.0,"profit":1.6,"yearEnd":"2025-03-31"},{"rank":427,"company":"TERM (SCO) LIMITED","location":"Edinburgh","turnover":21.4,"profit":3.0,"yearEnd":"2025-03-31"},{"rank":428,"company":"FORREST OUTDOOR MEDIA LIMITED","location":"Glasgow","turnover":12.0,"profit":4.4,"yearEnd":"2025-12-31"},{"rank":429,"company":"JOHN PATON & SON GROUP LIMITED","location":"Glasgow","turnover":19.4,"profit":3.4,"yearEnd":"2025-03-31"},{"rank":430,"company":"CRIEFF HYDRO LIMITED","location":"Crieff","turnover":40.0,"profit":0.8,"yearEnd":"2026-02-28"},{"rank":431,"company":"BLACKWOOD PLANT HIRE LIMITED","location":"Kilmarnock","turnover":31.2,"profit":1.8,"yearEnd":"2026-03-31"},{"rank":432,"company":"THE GLENALLACHIE DISTILLERS CO LIMITED","location":"Aberlour","turnover":17.3,"profit":3.9,"yearEnd":"2025-12-31"},{"rank":433,"company":"INTERFLEX SCOTLAND LIMITED","location":"Dalkeith","turnover":54.2,"profit":-16.7,"yearEnd":"2026-03-31"},{"rank":434,"company":"NICOL OF SKENE LIMITED","location":"Westhill","turnover":22.2,"profit":2.7,"yearEnd":"2025-09-30"},{"rank":435,"company":"CHEVIOT TREES LIMITED","location":"Berwick-Upon-Tweed","turnover":17.1,"profit":4.0,"yearEnd":"2025-08-31"},{"rank":436,"company":"RABBIE'S TRAIL BURNERS LIMITED","location":"Edinburgh","turnover":25.0,"profit":2.4,"yearEnd":"2025-12-31"},{"rank":437,"company":"GIBB GROUP LTD","location":"Aberdeen","turnover":31.9,"profit":1.6,"yearEnd":"2025-12-31"},{"rank":438,"company":"MACKIE'S LIMITED","location":"Inverurie","turnover":24.8,"profit":2.3,"yearEnd":"2025-05-31"},{"rank":439,"company":"CLASS ONE TRAFFIC MANAGEMENT LIMITED","location":"Bonnybridge","turnover":21.0,"profit":3.0,"yearEnd":"2025-12-31"},{"rank":440,"company":"NAPIER UNIVERSITY VENTURES LIMITED","location":"Edinburgh","turnover":13.0,"profit":4.2,"yearEnd":"2025-07-31"},{"rank":441,"company":"BILLY BOWIE SPECIAL PROJECTS LIMITED","location":"Kilmarnock","turnover":19.4,"profit":3.3,"yearEnd":"2025-05-31"},{"rank":442,"company":"HIGHLAND SMOKED SALMON (SCOTLAND) LIMITED","location":"Fort William","turnover":22.4,"profit":2.6,"yearEnd":"2025-09-30"},{"rank":443,"company":"DM HALL LLP","location":"Edinburgh","turnover":20.3,"profit":3.1,"yearEnd":"2025-12-31"},{"rank":444,"company":"CURTIS MOORE (CLADDING SYSTEMS) LIMITED","location":"Glasgow","turnover":25.2,"profit":2.2,"yearEnd":"2026-03-31"},{"rank":445,"company":"GLENCAIRN CRYSTAL STUDIO LIMITED","location":"Hamilton","turnover":16.8,"profit":3.8,"yearEnd":"2025-04-30"},{"rank":446,"company":"HENDERSON LOGGIE LLP","location":"Dundee","turnover":15.5,"profit":4.0,"yearEnd":"2026-03-31"},{"rank":447,"company":"CANON MEDICAL RESEARCH EUROPE, LIMITED","location":"Edinburgh","turnover":15.9,"profit":4.0,"yearEnd":"2025-12-31"},{"rank":448,"company":"DEEP-SEA LEISURE LIMITED","location":"Inverkeithing","turnover":16.2,"profit":3.9,"yearEnd":"2025-10-31"},{"rank":449,"company":"PLM DOLLAR GROUP LIMITED","location":"Inverness","turnover":17.4,"profit":3.6,"yearEnd":"2025-09-30"},{"rank":450,"company":"C-URB 6 LIMITED","location":"Edinburgh","turnover":37.1,"profit":0.9,"yearEnd":"2025-03-31"},{"rank":451,"company":"DALES MARINE SERVICES LIMITED","location":"Aberdeen","turnover":26.1,"profit":2.1,"yearEnd":"2025-12-31"},{"rank":452,"company":"TAYLOR & FRASER LIMITED","location":"Paisley","turnover":60.8,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":453,"company":"JAMES P SIM & CO LIMITED","location":"Glasgow","turnover":28.6,"profit":1.8,"yearEnd":"2025-08-31"},{"rank":454,"company":"BORDER BISCUITS LIMITED","location":"Lanark","turnover":28.1,"profit":1.8,"yearEnd":"2025-12-31"},{"rank":455,"company":"BOOTH WELSH NEXUS LIMITED","location":"Irvine","turnover":27.8,"profit":1.8,"yearEnd":"2025-06-30"},{"rank":456,"company":"LEDINGHAM CHALMERS LLP","location":"Aberdeen","turnover":16.2,"profit":3.7,"yearEnd":"2025-03-31"},{"rank":457,"company":"TSG UK SOLUTIONS LTD","location":"Edinburgh","turnover":45.9,"profit":-0.7,"yearEnd":"2025-04-30"},{"rank":458,"company":"SALTIRE ENERGY LIMITED","location":"Aberdeen","turnover":22.2,"profit":2.5,"yearEnd":"2026-06-30"},{"rank":459,"company":"ENVEVO LIMITED","location":"Bellshill","turnover":39.1,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":460,"company":"THE HOME OF GOLF LIMITED","location":"St. Andrews","turnover":18.2,"profit":3.2,"yearEnd":"2025-12-31"},{"rank":461,"company":"BELLS FOOD GROUP LIMITED","location":"Shotts","turnover":28.9,"profit":1.6,"yearEnd":"2025-03-31"},{"rank":462,"company":"AYDYA LIMITED","location":"Dundee","turnover":21.3,"profit":2.7,"yearEnd":"2025-12-31"},{"rank":463,"company":"INTERNATIONAL FISH CANNERS (SCOTLAND) LIMITED","location":"Fraserburgh","turnover":32.4,"profit":1.3,"yearEnd":"2025-03-31"},{"rank":464,"company":"PROSERV UK LIMITED","location":"Aberdeen","turnover":45.8,"profit":-2.4,"yearEnd":"2025-12-31"},{"rank":465,"company":"OMNICARE PHARMACY LIMITED","location":"Edinburgh","turnover":19.3,"profit":1.5,"yearEnd":"2025-09-30"},{"rank":466,"company":"STRATHMORE FOODS LIMITED","location":"Forfar","turnover":20.1,"profit":2.7,"yearEnd":"2025-06-30"},{"rank":467,"company":"ELLSWORTH ADHESIVES LIMITED","location":"Glasgow","turnover":35.0,"profit":0.8,"yearEnd":"2025-09-30"},{"rank":468,"company":"J & M MURDOCH & SON LIMITED","location":"Glasgow","turnover":28.7,"profit":1.6,"yearEnd":"2025-03-31"},{"rank":469,"company":"KICK ICT GROUP LIMITED","location":"Bellshill","turnover":27.0,"profit":1.8,"yearEnd":"2025-09-30"},{"rank":470,"company":"WASTEPACK LIMITED","location":"Edinburgh","turnover":24.3,"profit":2.0,"yearEnd":"2025-12-31"},{"rank":471,"company":"A CAULDER & CO LIMITED","location":"Glasgow","turnover":24.5,"profit":2.0,"yearEnd":"2025-12-31"},{"rank":472,"company":"ENERQUIP HOLDINGS LIMITED","location":"Aberdeen","turnover":21.5,"profit":2.4,"yearEnd":"2025-12-31"},{"rank":473,"company":"JOSEPH ROBERTSON (ABERDEEN) LIMITED","location":"Aberdeen","turnover":39.5,"profit":0.3,"yearEnd":"2025-12-31"},{"rank":474,"company":"HIGHLAND MOTOR PARTS LIMITED","location":"Inverness","turnover":16.2,"profit":3.3,"yearEnd":"2025-06-30"},{"rank":475,"company":"TRITECH INTERNATIONAL LIMITED","location":"Westhill","turnover":17.0,"profit":3.2,"yearEnd":"2025-12-31"},{"rank":476,"company":"GHSL LIMITED","location":"Paisley","turnover":29.0,"profit":1.4,"yearEnd":"2025-03-31"},{"rank":477,"company":"BINN GROUP LIMITED","location":"Edinburgh","turnover":26.1,"profit":1.8,"yearEnd":"2025-03-31"},{"rank":478,"company":"CASTLE MACLELLAN FOODS LIMITED","location":"Kirkcudbright","turnover":20.8,"profit":2.4,"yearEnd":"2025-12-31"},{"rank":479,"company":"BLUE MACHINERY (SCOTLAND) LIMITED","location":"Stirling","turnover":31.0,"profit":1.2,"yearEnd":"2024-12-31"},{"rank":480,"company":"WHOLESALE DOMESTIC EQUIPMENT COMPANY LIMITED","location":"Glasgow","turnover":22.1,"profit":2.2,"yearEnd":"2025-12-31"},{"rank":481,"company":"INOAPPS LIMITED","location":"Aberdeen","turnover":38.1,"profit":0.4,"yearEnd":"2025-07-31"},{"rank":482,"company":"GMR HENDERSON BUILDERS LIMITED","location":"Wick","turnover":17.7,"profit":2.9,"yearEnd":"2025-03-31"},{"rank":483,"company":"WM PRINGLE & SON LIMITED","location":"Carluke","turnover":18.0,"profit":2.8,"yearEnd":"2025-05-31"},{"rank":484,"company":"TURNING POINT SCOTLAND SERVICES LIMITED","location":"Glasgow","turnover":36.3,"profit":0.5,"yearEnd":"2026-03-31"},{"rank":485,"company":"SCOTIA DOUBLE GLAZING LIMITED","location":"Kilmarnock","turnover":24.5,"profit":1.8,"yearEnd":"2025-06-30"},{"rank":486,"company":"CAFE ANDALUZ RESTAURANTS LIMITED","location":"Glasgow","turnover":17.2,"profit":2.9,"yearEnd":"2025-04-30"},{"rank":487,"company":"JOHN GORDON & SON LIMITED","location":"Nairn","turnover":26.8,"profit":1.5,"yearEnd":"2025-06-30"},{"rank":488,"company":"TSL CONTRACTORS LIMITED","location":"Isle Of Mull","turnover":29.7,"profit":1.2,"yearEnd":"2025-12-31"},{"rank":489,"company":"SIGN LANGUAGE INTERACTIONS LIMITED","location":"Glasgow","turnover":19.0,"profit":2.6,"yearEnd":"2025-12-31"},{"rank":490,"company":"IT IS ON LIMITED","location":"Glasgow","turnover":27.4,"profit":1.3,"yearEnd":"2025-12-31"},{"rank":491,"company":"CIVILS AND DRAINAGE SUPPLIES (GROUP) LIMITED","location":"Bellshill","turnover":17.6,"profit":2.7,"yearEnd":"2025-10-31"},{"rank":492,"company":"MA HOUSEBUILDERS LIMITED","location":"Aberdeen","turnover":22.1,"profit":2.0,"yearEnd":"2025-05-31"},{"rank":493,"company":"WELDING ENGINEERS LIMITED","location":"Glasgow","turnover":19.8,"profit":2.3,"yearEnd":"2025-12-31"},{"rank":494,"company":"ALEXANDER ROSS LIMITED","location":"Falkirk","turnover":29.9,"profit":1.0,"yearEnd":"2025-12-31"},{"rank":495,"company":"DALTON METAL RECYCLING LIMITED","location":"Broxburn","turnover":37.1,"profit":-0.1,"yearEnd":"2025-08-31"},{"rank":496,"company":"VOLA GROUP LIMITED","location":"Perth","turnover":20.6,"profit":2.2,"yearEnd":"2025-12-31"},{"rank":497,"company":"REGENCY CAR SALES LIMITED","location":"Buckie","turnover":31.0,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":498,"company":"COCHRAN GROUP LIMITED","location":"Annan","turnover":31.2,"profit":0.7,"yearEnd":"2025-12-31"},{"rank":499,"company":"CRAWFORD SCIENTIFIC (UK) LIMITED","location":"Strathaven","turnover":21.2,"profit":2.0,"yearEnd":"2025-12-31"},{"rank":500,"company":"CITY TECHNICAL SERVICES (UK) LIMITED","location":"Glasgow","turnover":25.1,"profit":1.3,"yearEnd":"2025-12-31"}];
+
+let sortKey = 'rank';
+let sortDir = 1;
+
+const tableBody = document.getElementById('tableBody');
+const searchInput = document.getElementById('searchInput');
+const locationFilter = document.getElementById('locationFilter');
+const clearBtn = document.getElementById('clearBtn');
+const resultCount = document.getElementById('resultCount');
+const noResults = document.getElementById('noResults');
+
+function titleCase(s){
+  // Company names are displayed as registered (their original case) —
+  // ranking directories preserve this rather than risk mangling acronyms
+  // like SSE, RBS or GXO into lowercase-derived title case.
+  return s || '';
+}
+
+function populateLocations(){
+  const locs = [...new Set(DATA.map(d=>d.location).filter(Boolean))].sort();
+  locs.forEach(loc=>{
+    const opt = document.createElement('option');
+    opt.value = loc;
+    opt.textContent = loc;
+    locationFilter.appendChild(opt);
+  });
+}
+
+function formatMoney(v){
+  if(v == null) return '—';
+  return v.toLocaleString('en-GB', {minimumFractionDigits:1, maximumFractionDigits:1});
+}
+
+function formatDate(v){
+  if(!v) return '—';
+  const d = new Date(v);
+  return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'});
+}
+
+function getFiltered(){
+  const q = searchInput.value.trim().toLowerCase();
+  const loc = locationFilter.value;
+  return DATA.filter(d=>{
+    if(q && !((d.company||'').toLowerCase().includes(q) || (d.location||'').toLowerCase().includes(q))) return false;
+    if(loc && d.location !== loc) return false;
+    return true;
+  });
+}
+
+function sortData(arr){
+  return arr.slice().sort((a,b)=>{
+    let av = a[sortKey], bv = b[sortKey];
+    if(sortKey === 'company' || sortKey === 'location'){
+      av = (av||'').toLowerCase(); bv = (bv||'').toLowerCase();
+      return av < bv ? -1*sortDir : av > bv ? 1*sortDir : 0;
+    }
+    if(sortKey === 'yearEnd'){
+      av = av || ''; bv = bv || '';
+      return (av < bv ? -1 : av > bv ? 1 : 0) * sortDir;
+    }
+    av = av == null ? -Infinity : av;
+    bv = bv == null ? -Infinity : bv;
+    return (av-bv) * sortDir;
+  });
+}
+
+function render(){
+  const filtered = sortData(getFiltered());
+  resultCount.textContent = filtered.length + ' of ' + DATA.length + ' companies';
+
+  if(filtered.length === 0){
+    tableBody.innerHTML = '';
+    noResults.style.display = 'block';
+    return;
+  }
+  noResults.style.display = 'none';
+
+  const rows = filtered.map(d=>`
+    <tr>
+      <td class="rank">${d.rank}</td>
+      <td class="company">${titleCase(d.company)}</td>
+      <td class="location">${d.location||'—'}</td>
+      <td class="num">${formatMoney(d.turnover)}</td>
+      <td class="num">${formatMoney(d.profit)}</td>
+      <td class="num">${formatDate(d.yearEnd)}</td>
+    </tr>
+  `).join('');
+  tableBody.innerHTML = rows;
+}
+
+document.querySelectorAll('thead th').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.key;
+    if(sortKey === key){
+      sortDir *= -1;
+    } else {
+      sortKey = key;
+      sortDir = (key === 'rank') ? 1 : -1;
+    }
+    document.querySelectorAll('thead th').forEach(t=>{
+      t.classList.remove('active');
+      const arrow = t.querySelector('.arrow');
+      if(arrow) arrow.innerHTML = '';
+    });
+    th.classList.add('active');
+    const arrow = th.querySelector('.arrow');
+    if(arrow) arrow.innerHTML = sortDir === 1 ? '&#9650;' : '&#9660;';
+    render();
+  });
+});
+
+searchInput.addEventListener('input', render);
+locationFilter.addEventListener('change', render);
+clearBtn.addEventListener('click', ()=>{
+  searchInput.value = '';
+  locationFilter.value = '';
+  render();
+});
+
+populateLocations();
+render();
+</script>
+
+</body>
+</html>
